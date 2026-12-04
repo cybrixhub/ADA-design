@@ -25,6 +25,22 @@ export const DEFAULT_OG_IMAGE = {
 };
 
 /**
+ * Twitter block for a page, so it matches the page's own title and description
+ * instead of inheriting the layout's. Images are left out on purpose: Next.js
+ * then fills them from the page's Open Graph images.
+ */
+export function pageTwitter(
+  title: string = DEFAULT_TITLE,
+  description: string = DEFAULT_DESCRIPTION,
+) {
+  return {
+    card: "summary_large_image" as const,
+    title,
+    description,
+  };
+}
+
+/**
  * Open Graph block for a page, so og:url matches the page's canonical URL.
  * A page that defines `openGraph` replaces the layout's block entirely
  * (including the inherited share image), so title, description and image

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { absoluteUrl, pageOpenGraph } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, pageTwitter } from "@/lib/site";
 
 const title = "Services — ADA Design";
 const description = "Comprehensive architectural design and complete project delivery across NSW — residential, medical, and industrial.";
@@ -10,6 +10,7 @@ export const metadata = {
   description,
   alternates: { canonical: absoluteUrl("/services") },
   openGraph: pageOpenGraph("/services", title, description),
+  twitter: pageTwitter(title, description),
 };
 
 const designServices = [

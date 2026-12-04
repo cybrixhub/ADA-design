@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProjects, getProjectBySlug } from "@/lib/admin/kv";
 import { formatAddress } from "@/lib/format-address";
 import ProjectLightbox from "@/components/ProjectLightbox";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, pageTwitter } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -15,19 +15,22 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return {};
+  const title = `${project.title} — ADA Design`;
+  const description = project.description.slice(0, 160);
   return {
-    title: `${project.title} — ADA Design`,
-    description: project.description.slice(0, 160),
+    title,
+    description,
     alternates: { canonical: absoluteUrl(`/projects/${project.slug}`) },
     openGraph: {
       url: absoluteUrl(`/projects/${project.slug}`),
       type: "website" as const,
-      title: `${project.title} — ADA Design`,
-      description: project.description.slice(0, 160),
+      title,
+      description,
       ...(project.images[0] && {
         images: [{ url: project.images[0], width: 1200, height: 630, alt: project.title }],
       }),
     },
+    twitter: pageTwitter(title, description),
   };
 }
 

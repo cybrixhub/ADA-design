@@ -5,7 +5,11 @@ import AdminSidebar from "@/components/admin/AdminSidebar";
 import FlashMessage from "@/components/admin/FlashMessage";
 import { actionLogout } from "./actions";
 
-export const metadata = { title: "Admin — AD Design" };
+// Keep the admin area (including /admin/login) out of search results.
+export const metadata = {
+  title: "Admin — ADA Design",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();

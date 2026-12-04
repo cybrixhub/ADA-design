@@ -10,11 +10,19 @@ import HeroSlideshow, { type HeroSlide } from "@/components/HeroSlideshow";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Testimonials from "@/components/Testimonials";
 import { getProjects } from "@/lib/admin/kv";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, pageTwitter } from "@/lib/site";
 
-// Title/description are inherited from app/layout.tsx; only the canonical is set here.
+const title = "ADA Design | Architecture Across Sydney & NSW";
+const description =
+  "ADA Design is a Sydney architectural design studio for residential, medical and industrial projects across NSW, each designed for its site and use.";
+
+// openGraph has no `images`, so the generated app/opengraph-image is still used.
 export const metadata = {
+  title,
+  description,
   alternates: { canonical: absoluteUrl("/") },
+  openGraph: { title, description, url: absoluteUrl("/"), type: "website" as const },
+  twitter: pageTwitter(title, description),
 };
 
 export const dynamic = "force-dynamic";

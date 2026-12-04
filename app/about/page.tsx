@@ -2,11 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/lib/projects";
-import { absoluteUrl, pageOpenGraph } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, pageTwitter } from "@/lib/site";
+
+const title = "About Our Sydney Architecture Studio | ADA Design";
+const description =
+  "Meet ADA Design, a Sydney-based studio handling design, 3D rendering, documentation and council liaison in-house across metropolitan and regional NSW.";
 
 export const metadata = {
+  title,
+  description,
   alternates: { canonical: absoluteUrl("/about") },
-  openGraph: pageOpenGraph("/about"),
+  openGraph: pageOpenGraph("/about", title, description),
+  twitter: pageTwitter(title, description),
 };
 
 const services = [

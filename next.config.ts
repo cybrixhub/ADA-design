@@ -27,6 +27,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Treat every user agent as "HTML limited", so Next.js never streams
+  // title/description/canonical/social tags into <body> on dynamic pages.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 90, 95],

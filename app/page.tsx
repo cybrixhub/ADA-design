@@ -53,12 +53,68 @@ const values = [
   },
 ];
 
+// Approved SEO schema (ProfessionalService + WebSite). Homepage only.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://adadesign.com.au/#organization",
+      name: "ADA Design",
+      alternateName: "Ada Design",
+      legalName: "ADA Design Pty Ltd",
+      description:
+        "Architectural design studio delivering residential dwellings, medical facilities and industrial developments across New South Wales.",
+      url: "https://adadesign.com.au/",
+      logo: "https://adadesign.com.au/ada-logo.png",
+      image: "https://adadesign.com.au/ada-logo.png",
+      email: "info@adadesign.com.au",
+      telephone: "+61431231255",
+      vatID: "87 694 958 837",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Sydney",
+        addressRegion: "NSW",
+        addressCountry: "AU",
+      },
+      areaServed: {
+        "@type": "AdministrativeArea",
+        name: "New South Wales",
+      },
+      knowsAbout: [
+        "Architectural design",
+        "Dual occupancy design",
+        "Granny flat design",
+        "Industrial and shed design",
+        "Medical centre design",
+        "DA and CDC approvals",
+        "3D rendering",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://adadesign.com.au/#website",
+      url: "https://adadesign.com.au/",
+      name: "ADA Design",
+      publisher: { "@id": "https://adadesign.com.au/#organization" },
+      inLanguage: "en-AU",
+    },
+  ],
+};
+
 export default async function HomePage() {
   const projects = await getProjects();
   const heroSlides = HERO_SLIDES;
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       {/* ── HERO ── */}
       <section className="relative bg-bark overflow-hidden pt-20 md:pt-0">
 

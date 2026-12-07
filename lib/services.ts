@@ -94,7 +94,7 @@ export const services: Service[] = [
       { step: "Render", detail: "Materials selected and photorealistic 3D views produced." },
       { step: "Refine", detail: "Views reviewed with you and adjusted before documentation." },
     ],
-    related: ["architectural-design", "development-applications"],
+    related: ["architectural-design", "development-applications", "consultant-coordination"],
   },
   {
     slug: "development-applications",
@@ -129,7 +129,7 @@ export const services: Service[] = [
       { step: "Lodge", detail: "DA documentation and consultant reports assembled and lodged with council." },
       { step: "Consent", detail: "We manage RFIs and council liaison through to consent." },
     ],
-    related: ["complying-development-certificates", "section-4-55-modifications", "consultant-coordination"],
+    related: ["architectural-design", "complying-development-certificates", "section-4-55-modifications", "building-information-certificates", "consultant-coordination"],
   },
   {
     slug: "complying-development-certificates",
@@ -194,7 +194,7 @@ export const services: Service[] = [
       { step: "Document", detail: "Modified drawings and the Section 4.55 application prepared." },
       { step: "Approve", detail: "Application lodged and managed with council through to determination." },
     ],
-    related: ["development-applications", "architectural-design"],
+    related: ["development-applications", "architectural-design", "building-information-certificates", "consultant-coordination"],
   },
   {
     slug: "building-information-certificates",
@@ -226,7 +226,7 @@ export const services: Service[] = [
       { step: "Prepare", detail: "Drawings and supporting information prepared for council." },
       { step: "Resolve", detail: "Application guided through council to a clear outcome." },
     ],
-    related: ["development-applications", "consultant-coordination"],
+    related: ["development-applications", "section-4-55-modifications", "architectural-design", "consultant-coordination"],
   },
   {
     slug: "basix-certificates",
@@ -265,7 +265,7 @@ export const services: Service[] = [
     slug: "consultant-coordination",
     code: "Delivery",
     title: "Consultant Coordination & Project Delivery",
-    metaTitle: "Consultant Coordination & Project Delivery in NSW",
+    metaTitle: "Consultant Coordination & Project Delivery NSW",
     metaDescription:
       "One lead, every discipline. ADA Design coordinates surveyors, engineers, town planners, certifiers and other consultants as your single point of contact in NSW.",
     heading: ["One lead.", "Every discipline."],

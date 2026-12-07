@@ -5,23 +5,46 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProjects, getProjectBySlug } from "@/lib/admin/kv";
 import { formatAddress } from "@/lib/format-address";
 import ProjectLightbox from "@/components/ProjectLightbox";
-import { absoluteUrl, pageTwitter } from "@/lib/site";
+import { absoluteUrl, pageTwitter, OG_SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+const META_DESCRIPTION_MAX = 160;
+
+/**
+ * Meta description from the project narrative: the text before the BRIEFING
+ * heading, cut at a whole word (or a full sentence when one ends late enough)
+ * so no word is split. Returns undefined when there is no narrative.
+ */
+function projectMetaDescription(text: string): string | undefined {
+  const briefing = text.indexOf("BRIEFING");
+  const narrative = (briefing === -1 ? text : text.slice(0, briefing)).replace(/\s+/g, " ").trim();
+  if (!narrative) return undefined;
+  if (narrative.length <= META_DESCRIPTION_MAX) return narrative;
+
+  const room = narrative.slice(0, META_DESCRIPTION_MAX);
+  const sentenceEnd = room.lastIndexOf(". ");
+  if (sentenceEnd >= 100) return room.slice(0, sentenceEnd + 1);
+
+  const lastSpace = room.slice(0, META_DESCRIPTION_MAX - 1).lastIndexOf(" ");
+  return room.slice(0, lastSpace).replace(/[\s,;:–—-]+$/, "") + "…";
+}
+
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
+  // Missing projects: the page calls notFound(); see not-found.tsx for the title.
   if (!project) return {};
   const title = `${project.title} — ADA Design`;
-  const description = project.description.slice(0, 160);
+  const description = projectMetaDescription(project.description);
   return {
     title,
     description,
     alternates: { canonical: absoluteUrl(`/projects/${project.slug}`) },
     openGraph: {
+      ...OG_SITE,
       url: absoluteUrl(`/projects/${project.slug}`),
       type: "website" as const,
       title,

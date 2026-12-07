@@ -19,18 +19,22 @@ export const metadata = {
 const services = [
   {
     name: "Concept & Design",
+    href: "/services/architectural-design",
     note: "Site analysis, massing, sun and wind, floor plans, form.",
   },
   {
     name: "3D Rendering",
+    href: "/services/3d-rendering",
     note: "Photorealistic exterior and interior renders for approvals and marketing.",
   },
   {
     name: "Documentation",
+    href: "/services/architectural-design",
     note: "DA, CC, and construction sets — drawn to build cleanly.",
   },
   {
     name: "Council Liaison",
+    href: "/services/development-applications",
     note: "Compliance strategy across NSW councils. LEP, DCP, BCA.",
   },
 ];
@@ -153,16 +157,17 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-sand/25">
             {services.map((s, i) => (
-              <div
+              <Link
                 key={s.name}
-                className="border-r border-b border-sand/25 p-6 md:p-8 bg-linen hover:bg-cream/60 transition-colors duration-300"
+                href={s.href}
+                className="block border-r border-b border-sand/25 p-6 md:p-8 bg-linen hover:bg-cream/60 transition-colors duration-300"
               >
                 <p className="label-text text-sand text-[0.6rem] mb-6">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="font-serif text-2xl text-bark mb-4">{s.name}</h3>
                 <p className="text-stone text-sm leading-relaxed font-light">{s.note}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

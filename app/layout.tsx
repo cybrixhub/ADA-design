@@ -3,7 +3,7 @@ import { Poppins, Montserrat } from "next/font/google";
 import "./globals.css";
 import PageLoader from "@/components/PageLoader";
 import AppShell from "@/components/AppShell";
-import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/lib/site";
+import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, OG_SITE } from "@/lib/site";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   openGraph: {
+    ...OG_SITE,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     type: "website",

@@ -7,20 +7,20 @@ import { absoluteUrl } from "@/lib/site";
 export const revalidate = 3600;
 
 // Indexable pages only. Admin routes, /api and /maintenance (noindex) are excluded.
+// No <lastmod>: project records have no dates and page edits aren't tracked at
+// runtime, so a generated "now" would claim every page changed on each crawl.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "monthly", priority: 1.0 },
-    { url: absoluteUrl("/projects"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absoluteUrl("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "yearly", priority: 0.7 },
-    { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1.0 },
+    { url: absoluteUrl("/projects"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/services"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/about"), changeFrequency: "yearly", priority: 0.7 },
+    { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.7 },
   ];
 
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
     url: absoluteUrl(`/services/${s.slug}`),
-    lastModified: now,
     changeFrequency: "yearly" as const,
     priority: 0.8,
   }));
@@ -29,7 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();
   const projectPages: MetadataRoute.Sitemap = projects.map((p) => ({
     url: absoluteUrl(`/projects/${p.slug}`),
-    lastModified: now,
     changeFrequency: "yearly" as const,
     priority: 0.6,
   }));

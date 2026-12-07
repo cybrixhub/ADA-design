@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { absoluteUrl, pageOpenGraph, pageTwitter } from "@/lib/site";
 
-const title = "Services — ADA Design";
-const description = "Comprehensive architectural design and complete project delivery across NSW — residential, medical, and industrial.";
+const title = "Architecture & Approval Services Sydney NSW | ADA Design";
+const description = "Architectural design, 3D rendering, DAs, CDCs, Section 4.55 modifications, BICs, BASIX certificates and consultant coordination across Sydney and NSW.";
 
 export const metadata = {
   title,

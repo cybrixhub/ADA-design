@@ -119,10 +119,11 @@ export default async function HomePage() {
         {/* Mobile hero content — below the image */}
         <div className="md:hidden px-6 py-10">
           <p className="label-text text-sand/60 mb-4">ADA Design · NSW</p>
-          <h1 className="font-serif text-[2.25rem] leading-[1.1] text-off-white mb-5 [text-wrap:balance]">
+          {/* Same text as the desktop H1 above; a <p> so the page has one H1. */}
+          <p className="font-serif text-[2.25rem] leading-[1.1] text-off-white mb-5 [text-wrap:balance]">
             Designed for Place<br />
             <em className="not-italic text-terracotta">–</em> Built for Life
-          </h1>
+          </p>
           <p className="text-white/75 text-base font-light leading-relaxed mb-8">
             Residential dwellings, medical facilities, and industrial developments across NSW. Each one designed for its land, its use, and the people it holds.
           </p>

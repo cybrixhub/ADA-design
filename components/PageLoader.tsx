@@ -14,14 +14,17 @@ const easeInOutQuad = (t: number) =>
 export default function PageLoader() {
   const loaderRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
-  const [mounted, setMounted] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return !sessionStorage.getItem(SESSION_KEY);
-  });
+  // Start visible on both server and client so hydration matches the
+  // server HTML; the once-per-session check runs in the effect below.
+  const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
     if (!mounted) return;
-    sessionStorage.setItem(SESSION_KEY, "1");
+    if (sessionStorage.getItem(SESSION_KEY)) {
+      // Already shown this session (refresh, new tab, typed URL): remove it.
+      setMounted(false);
+      return;
+    }
 
     let rafId = 0;
     let fadeTimer = 0;
@@ -36,6 +39,10 @@ export default function PageLoader() {
         rafId = requestAnimationFrame(tick);
         return;
       }
+
+      // Marked once the count finishes (not on mount), so React Strict Mode's
+      // double effect run in development doesn't skip the first visit.
+      sessionStorage.setItem(SESSION_KEY, "1");
 
       const el = loaderRef.current;
       if (!el) {

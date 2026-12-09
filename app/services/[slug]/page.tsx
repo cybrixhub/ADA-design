@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { services, getService } from "@/lib/services";
 import { getServiceContent } from "@/lib/service-content";
-import { ServiceDocHero, ServiceDocBody, ServiceDocCta, FaqJsonLd } from "@/components/ServiceDocContent";
+import { ServiceDocHero, ServiceDocBody, ServiceDocCta } from "@/components/ServiceDocContent";
+import { getServiceSchema } from "@/lib/service-schemas";
 import { absoluteUrl, pageOpenGraph, DEFAULT_OG_IMAGE } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -43,6 +44,7 @@ export default async function ServicePage({ params }: PageProps) {
   const service = getService(slug);
   if (!service) notFound();
   const content = getServiceContent(slug);
+  const schema = getServiceSchema(slug);
 
   const related = service.related
     .map((s) => getService(s))
@@ -50,7 +52,14 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-off-white">
-      {content && <FaqJsonLd content={content} />}
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
 
       {/* ── HERO ── */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-bark relative overflow-hidden">

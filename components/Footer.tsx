@@ -50,9 +50,11 @@ export default function Footer() {
 
           {/* Services */}
           <div className="lg:px-10 lg:border-l lg:border-white/10">
-            <p className="label-text text-white/30 mb-6">Services</p>
+            <p className="label-text text-white/30 mb-6">
+              <Link href="/services" className="hover:text-white transition-colors">Services</Link>
+            </p>
             <ul className="space-y-3">
-              {services.map((s) => (
+              {services.filter((s) => s.slug !== "consultant-coordination").map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}

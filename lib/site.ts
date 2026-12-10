@@ -7,7 +7,7 @@ export const SITE_URL = `https://${SITE_HOST}`;
 
 export const DEFAULT_TITLE = "ADA Design — Architecture across New South Wales";
 export const DEFAULT_DESCRIPTION =
-  "Residential, industrial, and medical architecture across NSW. Every project purpose-built for its site.";
+  "Residential and industrial architecture across NSW. Every project purpose-built for its site.";
 
 /** Absolute URL for a site path, e.g. absoluteUrl("/services") */
 export function absoluteUrl(path: string = "/"): string {

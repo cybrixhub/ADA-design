@@ -15,7 +15,7 @@ import { absoluteUrl, pageTwitter, OG_SITE } from "@/lib/site";
 
 const title = "ADA Design | Architecture Across Sydney & NSW";
 const description =
-  "ADA Design is a Sydney architectural design studio for residential, medical and industrial projects across NSW, each designed for its site and use.";
+  "ADA Design is a Sydney architectural design studio for residential and industrial projects across NSW, each designed for its site and use.";
 
 // openGraph has no `images`, so the generated app/opengraph-image is still used.
 export const metadata = {
@@ -44,7 +44,7 @@ const values = [
   {
     num: "02",
     title: "Purpose over pattern",
-    body: "We don't repeat a house type. A dual occupancy, a medical centre, and a rural home each ask for their own logic.",
+    body: "We don't repeat a house type. A dual occupancy, an industrial shed, and a rural home each ask for their own logic.",
   },
   {
     num: "03",
@@ -63,7 +63,7 @@ const jsonLd = {
   url: "https://adadesign.com.au/",
   logo: "https://adadesign.com.au/ada-logo.jpg",
   description:
-    "ADA Design is an architectural design studio delivering residential dwellings, medical facilities and industrial developments across New South Wales, Australia.",
+    "ADA Design is an architectural design studio delivering residential dwellings and industrial developments across New South Wales, Australia.",
   email: "info@adadesign.com.au",
   telephone: "+61431231255",
   identifier: {
@@ -139,7 +139,7 @@ export default async function HomePage() {
               </AnimatedHeading>
               <AnimatedFadeIn delay={2.3}>
                 <p className="text-white/85 text-lg font-light leading-relaxed max-w-sm mb-12 drop-shadow-[0_1px_12px_rgba(0,0,0,0.7)]">
-                  Residential dwellings, medical facilities, and industrial developments across NSW. Each one designed for its land, its use, and the people it holds.
+                  Residential dwellings and industrial developments across NSW. Each one designed for its land, its use, and the people it holds.
                 </p>
                 <Link href="/projects" className="btn-primary group">
                   View projects
@@ -159,7 +159,7 @@ export default async function HomePage() {
             <em className="not-italic text-terracotta">–</em> Built for Life
           </p>
           <p className="text-white/75 text-base font-light leading-relaxed mb-8">
-            Residential dwellings, medical facilities, and industrial developments across NSW. Each one designed for its land, its use, and the people it holds.
+            Residential dwellings and industrial developments across NSW. Each one designed for its land, its use, and the people it holds.
           </p>
           <Link href="/projects" className="btn-primary group">
             View projects

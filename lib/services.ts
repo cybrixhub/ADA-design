@@ -29,7 +29,7 @@ export const services: Service[] = [
     title: "Architectural Design & Documentation",
     metaTitle: "Architectural Design & Documentation in NSW",
     metaDescription:
-      "Site-led architectural design and documentation across NSW — concept, floor plans, elevations and DA, CC and construction sets for homes, medical and industrial projects.",
+      "Site-led architectural design and documentation across NSW — concept, floor plans, elevations and DA, CC and construction sets for homes and industrial projects.",
     heading: ["Architectural design,", "drawn from the site."],
     intro:
       "Every ADA project starts with the land. We read orientation, slope, views, vegetation, neighbours and council overlays before a single wall is drawn — then carry that design through to a documentation set that builds cleanly.",
@@ -52,7 +52,6 @@ export const services: Service[] = [
       "Secondary dwellings & studios",
       "Rural houses",
       "Multi-dwelling townhouses",
-      "Medical centres",
       "Industrial buildings & sheds",
     ],
     process: [
@@ -86,7 +85,6 @@ export const services: Service[] = [
     suitedTo: [
       "New homes and dual occupancies",
       "Townhouse and multi-dwelling projects",
-      "Medical centres",
       "Industrial and commercial developments",
     ],
     process: [
@@ -121,7 +119,6 @@ export const services: Service[] = [
       "Single and double storey dwellings",
       "Dual occupancy",
       "Multi-dwelling townhouses",
-      "Medical centres",
       "Industrial developments",
     ],
     process: [
@@ -187,7 +184,7 @@ export const services: Service[] = [
     suitedTo: [
       "Approved residential developments",
       "Approved dual occupancy and townhouse projects",
-      "Approved medical and industrial developments",
+      "Approved industrial developments",
     ],
     process: [
       { step: "Review", detail: "Approved plans and conditions reviewed against the changes you need." },
@@ -288,7 +285,6 @@ export const services: Service[] = [
     ],
     suitedTo: [
       "Residential developments of every type",
-      "Medical centres",
       "Industrial developments",
     ],
     process: [

@@ -2,11 +2,6 @@
 
 const REVIEWS = [
   {
-    quote: "ADA Design understood our vision and delivered a design that works beautifully for our site and our business.",
-    name: "Vineyard Health Clinic",
-    role: "Medical Centre · Vineyard, NSW",
-  },
-  {
     quote: "Every question the council raised, they had an answer ready. Approval came through without a single rewrite.",
     name: "Kidd Circuit Estate",
     role: "Dual Occupancy · Goulburn, NSW",

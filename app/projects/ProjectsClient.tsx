@@ -19,7 +19,6 @@ const CATEGORY_ORDER = [
   "Secondary Dwelling & Studio",
   "Rural House",
   "Multidwelling (Townhouses)",
-  "Medical Centre",
   "Industrial / Sheds",
 ];
 
@@ -82,7 +81,7 @@ function ProjectsContent({ projects }: { projects: Project[] }) {
               />
             </div>
             <p className="text-stone font-light text-lg max-w-md leading-relaxed pb-2">
-              Across New South Wales — residential dwellings, medical facilities, and industrial developments, each designed for its site and use.
+              Across New South Wales — residential dwellings and industrial developments, each designed for its site and use.
             </p>
           </div>
         </div>

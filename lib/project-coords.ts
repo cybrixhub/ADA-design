@@ -1,5 +1,4 @@
 export const projectCoords: Record<string, [number, number]> = {
-  "1-bandon-road-vineyard-nsw":                        [-33.6128, 150.8147],
   "10-mccormack-street-arndell-park-nsw-2148":         [-33.7697, 150.8672],
   "12-dexter-road-lochinvar-nsw-2321":                 [-32.7467, 151.4700],
   "12-flying-fox-circuit-oakville-nsw-2765":           [-33.5583, 150.9083],
@@ -7,7 +6,6 @@ export const projectCoords: Record<string, [number, number]> = {
   "15-woodbine-crescent-ryde-nsw-2112":                [-33.8167, 151.1000],
   "16-showers-street-grantham-farm-nsw-2765":          [-33.5600, 150.8917],
   "17-greenvale-street-fairfield-west-nsw-2165":       [-33.8718, 150.9278],
-  "19-arthur-street-baulkham-hills":                   [-33.7603, 150.9858],
   "19-bayview-road-burraneer-nsw-2230":                [-34.0533, 151.1350],
   "2-tex-avenue-orchard-hills-nsw-2748":               [-33.8000, 150.7167],
   "20-sherwin-street-cargo-nsw":                       [-33.4167, 148.7333],

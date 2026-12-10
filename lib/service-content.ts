@@ -173,7 +173,6 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Townhouses: Attached dwellings with consistent materials and a clear streetscape presence.",
         "Multi-dwelling projects: Larger residential schemes where massing and setbacks need testing early.",
         "Rural and acreage homes: Houses placed to suit the landscape, views and access.",
-        "Medical centres: Clinic buildings where clear imagery helps explain layout and presence.",
         "Industrial and commercial developments: Commercial architectural 3D rendering for buildings that need clear approval and marketing imagery."
       ],
       "notes": []
@@ -250,7 +249,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     "metaDescription": "Get expert development application services in Sydney. From initial design to council approval, ADA Design manages the process. Call us to discuss your project.",
     "h1": "Council Approval and Development Applications in Sydney",
     "tagline": "Designed for your site, managed through to consent.",
-    "intro": "ADA Design prepares and manages development applications for homes, townhouses, medical centres and industrial sites across Sydney and surrounding NSW councils. We design against your site's planning controls, lodge the submission and handle council's questions until consent is issued. You deal with one team from first sketch to determination.",
+    "intro": "ADA Design prepares and manages development applications for homes, townhouses and industrial sites across Sydney and surrounding NSW councils. We design against your site's planning controls, lodge the submission and handle council's questions until consent is issued. You deal with one team from first sketch to determination.",
     "heroCta": "Enquire about this service",
     "covers": {
       "heading": "What our development applications service covers",
@@ -281,7 +280,6 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Single and double-storey dwellings: Family homes planned around slope, orientation and street setbacks.",
         "Dual occupancy: Dual occupancy design for two dwellings on one lot, with privacy and parking resolved.",
         "Multi-dwelling townhouses: Medium-density layouts that balance yield, outlook and landscaped area.",
-        "Medical centres: Clinics planned around access, parking and the way patients move through.",
         "Industrial developments: Warehouses and units sized for operations, loading and council requirements.",
         "Rural dwellings: Homes on larger holdings, with access, servicing and bushfire considered early.",
         "Alterations and additions: Extensions that respect the existing home, your neighbours and any overlays.",
@@ -507,7 +505,6 @@ export const serviceContent: Record<string, ServiceContent> = {
         "Approved residential homes: changes to layout, footprint or finishes after consent has been granted.",
         "Dual occupancy: adjusting an approved dual occupancy design when the brief or budget shifts.",
         "Townhouses: amending approved townhouse and multi-dwelling schemes.",
-        "Medical developments: revising approved medical facilities to suit updated requirements.",
         "Industrial buildings: modifying approved industrial projects once construction needs become clear.",
         "Rural and acreage homes: updating approved dwellings on larger landholdings.",
         "Alterations and additions: changing approved extensions before or during construction.",
@@ -651,12 +648,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       ],
       "notes": [
         [
-          "A BIC often sits alongside other work. We also handle development applications, consultant coordination and 3D rendering, so a site can move from clearing up the past to designing what's next. You can see how we approach a site in our ",
-          {
-            "text": "modern medical centre in Baulkham Hills",
-            "href": "/projects/19-arthur-street-baulkham-hills"
-          },
-          " and the ",
+          "A BIC often sits alongside other work. We also handle development applications, consultant coordination and 3D rendering, so a site can move from clearing up the past to designing what's next. You can see how we approach a site in the ",
           {
             "text": "Ashbourne Residence at Londonderry",
             "href": "/projects/32-34-torkington-road-londonderry-nsw-2753"

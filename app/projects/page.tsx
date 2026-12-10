@@ -4,7 +4,7 @@ import { absoluteUrl, pageOpenGraph, pageTwitter } from "@/lib/site";
 
 const title = "Architecture Projects in Sydney & NSW | ADA Design";
 const description =
-  "Browse ADA Design projects across NSW: single and double storey homes, dual occupancies, granny flats, townhouses, medical centres and industrial sites.";
+  "Browse ADA Design projects across NSW: single and double storey homes, dual occupancies, granny flats, townhouses and industrial sites.";
 
 // Canonical stays /projects even when filtered with ?category=…
 export const metadata = {

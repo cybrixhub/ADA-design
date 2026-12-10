@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { services } from "@/lib/services";
 
 const navItems = [
   { label: "Projects", href: "/projects" },
@@ -11,9 +12,9 @@ export default function Footer() {
   return (
     <footer className="bg-bark text-off-white">
       <div className="container-wide py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-0 pb-10 border-b border-white/10">
           {/* Brand */}
-          <div className="md:col-span-1 md:pr-16">
+          <div className="md:col-span-2 lg:col-span-1 lg:pr-12">
             <Image
               src="/ada-logo.png"
               alt="ADA Design"
@@ -26,12 +27,12 @@ export default function Footer() {
             </p>
             <p className="text-sm text-white/50 leading-relaxed max-w-xs font-light">
               Architectural design across New South Wales.<br />
-              Residential, industrial, and medical — every project designed for its site.
+              Residential and industrial — every project designed for its site.
             </p>
           </div>
 
           {/* Nav */}
-          <div className="md:px-16 md:border-x md:border-white/10">
+          <div className="lg:px-10 lg:border-l lg:border-white/10">
             <p className="label-text text-white/30 mb-6">Navigate</p>
             <ul className="space-y-4">
               {navItems.map((item) => (
@@ -47,8 +48,25 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Services */}
+          <div className="lg:px-10 lg:border-l lg:border-white/10">
+            <p className="label-text text-white/30 mb-6">Services</p>
+            <ul className="space-y-3">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="text-sm text-white/60 hover:text-white transition-colors font-light"
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Contact */}
-          <div className="md:pl-16">
+          <div className="lg:pl-10 lg:border-l lg:border-white/10">
             <p className="label-text text-white/30 mb-6">Contact</p>
             <ul className="space-y-4 text-sm text-white/60 font-light">
               <li>

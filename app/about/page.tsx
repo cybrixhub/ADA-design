@@ -47,7 +47,6 @@ const buildingTypes = [
   "Secondary Dwelling & Studio",
   "Rural House",
   "Multidwelling (Townhouses)",
-  "Medical Centre",
   "Industrial / Sheds",
 ];
 
@@ -89,7 +88,7 @@ export default function AboutPage() {
             </div>
             <div className="md:pt-4">
               <p className="text-white/50 text-lg font-light leading-relaxed max-w-sm">
-                ADA Design works across nine building types — from a single-storey home on a suburban lot to a medical clinic on a main road. Every project is drawn from its site, its brief, and the way a building actually gets built.
+                ADA Design works across eight building types — from a single-storey home on a suburban lot to an industrial development on a working site. Every project is drawn from its site, its brief, and the way a building actually gets built.
               </p>
             </div>
           </div>
@@ -130,7 +129,7 @@ export default function AboutPage() {
 
             <div className="md:col-span-7 md:col-start-6 space-y-8 text-stone font-light text-lg leading-relaxed">
               <p>
-                ADA Design is an architectural design studio based in Sydney, working across metropolitan and regional New South Wales. Our practice covers the full spectrum of residential typology — single-storey homes, dual occupancies, granny flats, secondary dwellings — alongside medical centres, industrial developments, and townhouse projects.
+                ADA Design is an architectural design studio based in Sydney, working across metropolitan and regional New South Wales. Our practice covers the full spectrum of residential typology — single-storey homes, dual occupancies, granny flats, secondary dwellings — alongside townhouse projects and industrial developments.
               </p>
               <p>
                 Every project starts with the land. Orientation, slope, view lines, existing vegetation, neighbouring buildings, council overlays — these decide the geometry before a single wall is drawn. When the site is read properly, the plan resolves itself.
@@ -180,7 +179,7 @@ export default function AboutPage() {
             <div>
               <p className="label-text text-stone mb-6">Building types</p>
               <h2 className="font-serif text-display-md text-bark [text-wrap:balance]">
-                Nine categories,<br />
+                Eight categories,<br />
                 <em className="text-terracotta">one method</em>
               </h2>
             </div>

@@ -38,6 +38,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "Because we offer design and architectural services under one roof, the person who studies your slope, orientation and council overlays is the same person who draws the plans. Nothing gets lost in handover. We work across Sydney and surrounding NSW councils, so we know how each one reads a DA."
+        ],
+        [
+          "Floor plans show how a home works, but they don’t always show how it will feel. Our ",
+          {
+            "text": "3D architectural rendering services",
+            "href": "/services/3d-rendering"
+          },
+          " turn your drawings into realistic views, so you can weigh up materials, light and form before the design is locked in."
         ]
       ]
     },
@@ -149,6 +157,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "We run this as an architectural 3D rendering service in Sydney that sits inside the design process. The same team that draws your plans produces the renders, so the image matches the documentation set. That helps with council submissions, marketing and the choices you make along the way."
+        ],
+        [
+          "A clear render helps you explain your proposal, but council still needs compliant drawings and reports. Through our ",
+          {
+            "text": "development application services",
+            "href": "/services/development-applications"
+          },
+          ", we prepare the submission so the images and documents present the same design."
         ]
       ]
     },
@@ -259,6 +275,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "We design and document with those controls in mind. Then we coordinate the consultant reports council requires, lodge the application and handle requests for information (RFIs) through to consent. It's the part of a build most people find daunting, so we keep it simple for you."
+        ],
+        [
+          "Not every project needs to go through a full DA. If your site and design meet the NSW code standards, a ",
+          {
+            "text": "complying development certificate",
+            "href": "/services/complying-development-certificates"
+          },
+          " can cover planning and construction approval in one step."
         ]
       ]
     },
@@ -369,6 +393,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "Sydney lots vary widely. Slope, lot width, bushfire, flood and heritage controls in your local LEP can rule this pathway in or out. We run the site analysis first, so you know where you stand before paying for full drawings."
+        ],
+        [
+          "Already have a DA consent and want to change the design? A CDC isn’t the way to amend it. Our ",
+          {
+            "text": "Section 4.55 modification services",
+            "href": "/services/section-4-55-modifications"
+          },
+          " help you update the existing consent so your drawings match what you plan to build."
         ]
       ]
     },
@@ -484,6 +516,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "We review the approved plans and conditions, document the proposed changes clearly and prepare the application for council. We liaise with council throughout, so the modified consent reflects what you actually intend to build."
+        ],
+        [
+          "Sometimes a review of the approved plans shows that work on site was done without the required approval. In that case, you may also need a ",
+          {
+            "text": "building information certificate",
+            "href": "/services/building-information-certificates"
+          },
+          " to address the status of those existing works with council."
         ]
       ]
     },
@@ -594,6 +634,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "Our role sits on the documentation side of building certification services. We document the existing works, prepare the drawings and information your council requires, and coordinate consultant input where needed. Then we guide you through the application, so your property's status is resolved."
+        ],
+        [
+          "Once the existing works are sorted, you might be ready to extend or improve your home. Some residential projects need ",
+          {
+            "text": "BASIX certificates",
+            "href": "/services/basix-certificates"
+          },
+          " before approval, so it’s worth checking water, energy and thermal requirements while you plan."
         ]
       ]
     },
@@ -698,6 +746,14 @@ export const serviceContent: Record<string, ServiceContent> = {
         ],
         [
           "That's why we treat BASIX certificates in NSW as part of the design, not a box to tick at the end. Orientation, glazing, shading and services all shift the result. We weigh them early, then coordinate with the BASIX and energy assessors so the commitments are reflected accurately in the approval and construction drawings."
+        ],
+        [
+          "Meeting BASIX targets is much easier when they shape the design from day one. Our ",
+          {
+            "text": "architectural design services",
+            "href": "/services/architectural-design"
+          },
+          " consider orientation, glazing and shading early, which helps you avoid costly redraws later."
         ]
       ]
     },

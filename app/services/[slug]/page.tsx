@@ -131,7 +131,7 @@ export default async function ServicePage({ params }: PageProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
                 <div>
                   <p className="label-text text-sand/50 mb-6">
-                    {service.slug === "consultant-coordination" ? "Who we coordinate" : "What we handle"}
+                    What we handle
                   </p>
                   <h2 className="font-serif text-display-md text-off-white [text-wrap:balance] mb-8">
                     Handled by ADA,<br />

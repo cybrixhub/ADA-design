@@ -59,7 +59,7 @@ export const services: Service[] = [
       { step: "Schematic", detail: "Floor plans and elevations, with options tested against light, cost and code." },
       { step: "Documentation", detail: "Approval and construction sets drawn to build cleanly." },
     ],
-    related: ["3d-rendering", "development-applications", "consultant-coordination"],
+    related: ["3d-rendering", "development-applications"],
   },
   {
     slug: "3d-rendering",
@@ -92,7 +92,7 @@ export const services: Service[] = [
       { step: "Render", detail: "Materials selected and photorealistic 3D views produced." },
       { step: "Refine", detail: "Views reviewed with you and adjusted before documentation." },
     ],
-    related: ["architectural-design", "development-applications", "consultant-coordination"],
+    related: ["architectural-design", "development-applications"],
   },
   {
     slug: "development-applications",
@@ -126,7 +126,7 @@ export const services: Service[] = [
       { step: "Lodge", detail: "DA documentation and consultant reports assembled and lodged with council." },
       { step: "Consent", detail: "We manage RFIs and council liaison through to consent." },
     ],
-    related: ["architectural-design", "complying-development-certificates", "section-4-55-modifications", "building-information-certificates", "consultant-coordination"],
+    related: ["architectural-design", "complying-development-certificates", "section-4-55-modifications", "building-information-certificates"],
   },
   {
     slug: "complying-development-certificates",
@@ -191,7 +191,7 @@ export const services: Service[] = [
       { step: "Document", detail: "Modified drawings and the Section 4.55 application prepared." },
       { step: "Approve", detail: "Application lodged and managed with council through to determination." },
     ],
-    related: ["development-applications", "architectural-design", "building-information-certificates", "consultant-coordination"],
+    related: ["development-applications", "architectural-design", "building-information-certificates"],
   },
   {
     slug: "building-information-certificates",
@@ -223,7 +223,7 @@ export const services: Service[] = [
       { step: "Prepare", detail: "Drawings and supporting information prepared for council." },
       { step: "Resolve", detail: "Application guided through council to a clear outcome." },
     ],
-    related: ["development-applications", "section-4-55-modifications", "architectural-design", "consultant-coordination"],
+    related: ["development-applications", "section-4-55-modifications", "architectural-design"],
   },
   {
     slug: "basix-certificates",
@@ -257,42 +257,6 @@ export const services: Service[] = [
       { step: "Document", detail: "Commitments carried into the approval and construction sets." },
     ],
     related: ["development-applications", "complying-development-certificates", "architectural-design"],
-  },
-  {
-    slug: "consultant-coordination",
-    code: "Delivery",
-    title: "Consultant Coordination & Project Delivery",
-    metaTitle: "Consultant Coordination & Project Delivery NSW",
-    metaDescription:
-      "One lead, every discipline. ADA Design coordinates surveyors, engineers, town planners, certifiers and other consultants as your single point of contact in NSW.",
-    heading: ["One lead.", "Every discipline."],
-    intro:
-      "A successful build requires an entire ecosystem of experts working in harmony. You don't need to stress about finding and managing multiple consultants — ADA does it for you, as your single point of contact from concept through approval.",
-    overview: [
-      "Most projects need input from several specialists before they can be approved and built. Each has their own scope, timing and deliverables — and gaps between them are where delays and costs creep in.",
-      "We streamline communication: you talk to ADA, and we talk to the engineers, councils and certifiers. Because we regularly coordinate with the same consultants, your project benefits from a team that works together efficiently, and our understanding of DAs, CDCs, BASIX and local planning helps us anticipate roadblocks before they cost you time and money.",
-    ],
-    scope: [
-      "Land Surveyors",
-      "Geotechnical Engineers",
-      "Structural Engineers",
-      "Stormwater & Civil Engineers",
-      "Town Planners",
-      "Private Certifiers",
-      "Arborists",
-      "Acoustic Consultants",
-      "BASIX & Energy Assessors",
-    ],
-    suitedTo: [
-      "Residential developments of every type",
-      "Industrial developments",
-    ],
-    process: [
-      { step: "Scope", detail: "We identify which consultants your project and council require." },
-      { step: "Coordinate", detail: "Briefs, timing and deliverables managed on your behalf." },
-      { step: "Integrate", detail: "Consultant input carried into one consistent set of documents." },
-    ],
-    related: ["development-applications", "architectural-design", "basix-certificates"],
   },
 ];
 

@@ -54,7 +54,7 @@ export default function Footer() {
               <Link href="/services" className="hover:text-white transition-colors">Services</Link>
             </p>
             <ul className="space-y-3">
-              {services.filter((s) => s.slug !== "consultant-coordination").map((s) => (
+              {services.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}

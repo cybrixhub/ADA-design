@@ -1,5 +1,5 @@
 // Full page content for service pages, taken verbatim from the approved SEO
-// Word documents. Services without an entry here (consultant coordination)
+// Word documents. Services without an entry here
 // keep the standard template in app/services/[slug]/page.tsx.
 
 export type RichText = (string | { text: string; href: string })[];

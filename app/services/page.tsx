@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { absoluteUrl, pageOpenGraph, pageTwitter } from "@/lib/site";
 
 const title = "Architecture & Approval Services Sydney NSW | ADA Design";
-const description = "Architectural design, 3D rendering, DAs, CDCs, Section 4.55 modifications, BICs, BASIX certificates and consultant coordination across Sydney and NSW.";
+const description = "Architectural design, 3D rendering, DAs, CDCs, Section 4.55 modifications, BICs and BASIX certificates across Sydney and NSW.";
 
 export const metadata = {
   title,
@@ -167,7 +167,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── CONSULTANT COORDINATION ── */}
+      {/* ── COMPLETE PROJECT DELIVERY ── */}
       <section className="section-pad bg-bark relative overflow-hidden">
         <div className="absolute top-0 right-0 w-72 h-72 bg-terracotta/10 blur-3xl pointer-events-none" />
         <div className="container-wide relative">
@@ -181,12 +181,6 @@ export default function ServicesPage() {
               <p className="text-white/60 font-light leading-relaxed">
                 A successful build requires an entire ecosystem of experts working in harmony. You don't need to stress about finding and managing multiple contractors — ADA does it for you.
               </p>
-              <Link
-                href="/services/consultant-coordination"
-                className="inline-flex items-center gap-2 label-text text-off-white/60 hover:text-off-white transition-colors mt-8"
-              >
-                How we coordinate consultants <ArrowRight size={12} />
-              </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10">
               {consultants.map((c) => (

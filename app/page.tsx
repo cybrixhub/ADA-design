@@ -10,7 +10,6 @@ import HeroSlideshow, { type HeroSlide } from "@/components/HeroSlideshow";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Testimonials from "@/components/Testimonials";
 import { getProjects } from "@/lib/admin/kv";
-import { services } from "@/lib/services";
 import { absoluteUrl, pageTwitter, OG_SITE } from "@/lib/site";
 
 const title = "ADA Design | Architecture Across Sydney & NSW";
@@ -238,23 +237,6 @@ export default async function HomePage() {
               </AnimatedFadeIn>
             ))}
           </div>
-
-          {/* Links to every service page */}
-          <nav aria-label="Services" className="mt-10">
-            <p className="label-text text-sand/60 mb-5">Our services</p>
-            <ul className="flex flex-wrap gap-x-8 gap-y-3">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="label-text text-off-white/70 hover:text-off-white transition-colors"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </section>
 

@@ -9,6 +9,7 @@ const links = [
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Studio" },
+  { href: "/about/denis-nobel", label: "About" },
   { href: "/contact", label: "Enquire" },
 ];
 
@@ -85,7 +86,7 @@ export default function Navigation() {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ${
-          menuOpen ? "max-h-64 border-t border-linen" : "max-h-0"
+          menuOpen ? "max-h-96 border-t border-linen" : "max-h-0"
         }`}
       >
         <nav className="container-wide py-8 flex flex-col gap-6">

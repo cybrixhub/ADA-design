@@ -1,0 +1,193 @@
+"use client";
+
+import { useState } from "react";
+import { Send, MapPin, Mail, Phone } from "lucide-react";
+import CmsImage from "@/components/cms/CmsImage";
+import { Lines } from "@/components/cms/markup";
+import type { Data } from "@/lib/cms/types";
+
+const CONTACT_ENDPOINT = "/api/contact";
+
+export default function ContactMain({ s }: { s: Data }) {
+  const subjects: string[] = s.subjects ?? [];
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({
+    name: "", email: "", subject: subjects[0], message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError(`Something went wrong. Email us directly at ${s.email}`);
+      }
+    } catch {
+      setError(`Something went wrong. Email us directly at ${s.email}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+      <section className="section-pad bg-off-white">
+        <div className="container-wide">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14">
+
+            {/* Left — info */}
+            <div className="lg:col-span-4 space-y-10">
+              <div>
+                <p className="label-text text-stone mb-6">Studio</p>
+                <address className="not-italic text-bark font-light leading-relaxed space-y-1">
+                  {(s.address ?? "").split("\n").map((line: string, i: number) => <p key={i}>{line}</p>)}
+                </address>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 text-stone font-light text-sm">
+                  <Mail size={14} className="text-terracotta shrink-0" />
+                  <a href={`mailto:${s.email}`} className="hover:text-bark transition-colors">{s.email}</a>
+                </div>
+                <div className="flex items-center gap-3 text-stone font-light text-sm">
+                  <Phone size={14} className="text-terracotta shrink-0" />
+                  <a href={s.phoneHref} className="hover:text-bark transition-colors">{s.phone}</a>
+                </div>
+                <div className="flex items-start gap-3 text-stone font-light text-sm">
+                  <MapPin size={14} className="text-terracotta shrink-0 mt-0.5" />
+                  <span><Lines text={s.hours} /></span>
+                </div>
+              </div>
+
+              <div className="border-l-2 border-terracotta pl-5">
+                <p className="font-serif text-xl text-bark italic leading-relaxed">
+                  {s.quote}
+                </p>
+              </div>
+
+              <div className="relative aspect-[4/3] overflow-hidden hidden md:block">
+                <CmsImage
+                  src={s.image?.src}
+                  alt={s.image?.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-bark/20" />
+              </div>
+            </div>
+
+            {/* Right — form */}
+            <div className="lg:col-span-7 lg:col-start-6">
+              {submitted ? (
+                <div className="flex flex-col items-start justify-center min-h-[400px]">
+                  <div className="w-12 h-px bg-terracotta mb-8" />
+                  <h2 className="font-serif text-2xl md:text-3xl text-bark mb-6">
+                    Message received.
+                  </h2>
+                  <p className="text-stone font-light text-lg leading-relaxed max-w-md">
+                    We&apos;ll be in touch shortly. In the meantime, browse our projects or read about how we work.
+                  </p>
+                  <div className="mt-10">
+                    <button
+                      onClick={() => { setSubmitted(false); setForm({ name: "", email: "", subject: subjects[0], message: "" }); }}
+                      className="label-text text-terracotta underline underline-offset-4"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="label-text text-stone" htmlFor="name">
+                        Your name
+                      </label>
+                      <input
+                        id="name" name="name" type="text" required
+                        value={form.name} onChange={handleChange}
+                        placeholder="Jane Smith"
+                        className="w-full bg-transparent border-b border-linen focus:border-bark outline-none py-3 text-bark font-light placeholder:text-stone/40 transition-colors"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="label-text text-stone" htmlFor="email">
+                        Email address
+                      </label>
+                      <input
+                        id="email" name="email" type="email" required
+                        value={form.email} onChange={handleChange}
+                        placeholder="jane@studio.com"
+                        className="w-full bg-transparent border-b border-linen focus:border-bark outline-none py-3 text-bark font-light placeholder:text-stone/40 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="label-text text-stone" htmlFor="subject">Subject</label>
+                    <select
+                      id="subject" name="subject"
+                      value={form.subject} onChange={handleChange}
+                      className="w-full bg-transparent border-b border-linen focus:border-bark outline-none py-3 text-bark font-light appearance-none cursor-pointer transition-colors"
+                    >
+                      {subjects.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="label-text text-stone" htmlFor="message">
+                      Your message
+                    </label>
+                    <textarea
+                      id="message" name="message" required rows={6}
+                      value={form.message} onChange={handleChange}
+                      placeholder={s.messageHint}
+                      className="w-full bg-transparent border-b border-linen focus:border-bark outline-none py-3 text-bark font-light placeholder:text-stone/40 resize-none transition-colors"
+                    />
+                  </div>
+
+                  {error && (
+                    <p className="text-terracotta text-sm font-light">{error}</p>
+                  )}
+
+                  <div className="flex items-center justify-between pt-4 border-t border-linen">
+                    <p className="text-stone text-sm font-light">
+                      We respond to every message personally.
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="btn-primary group disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {loading ? "Sending…" : "Send message"}
+                      {!loading && (
+                        <Send size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+  );
+}

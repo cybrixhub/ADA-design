@@ -1,27 +1,5 @@
-"use client";
-
-const REVIEWS = [
-  {
-    quote: "Every question the council raised, they had an answer ready. Approval came through without a single rewrite.",
-    name: "Kidd Circuit Estate",
-    role: "Dual Occupancy · Goulburn, NSW",
-  },
-  {
-    quote: "Renders looked exactly like what we ended up building. That level of accuracy makes everything easier.",
-    name: "McCormack Industrial Estate",
-    role: "Industrial Development · Arndell Park, NSW",
-  },
-  {
-    quote: "From first sketch to signed drawings — one contact, no confusion. Exactly what you want when building.",
-    name: "Dexter Road Residence",
-    role: "Residential · Lochinvar, NSW",
-  },
-  {
-    quote: "The design made the most of every square metre on a difficult block. Couldn't be happier with the result.",
-    name: "Woodbine Crescent",
-    role: "Dual Occupancy · Ryde, NSW",
-  },
-];
+import { Heading } from "@/components/cms/markup";
+import type { Data } from "@/lib/cms/types";
 
 const Stars = () => (
   <span className="flex items-center gap-0.5" aria-label="5 stars">
@@ -33,19 +11,19 @@ const Stars = () => (
   </span>
 );
 
-export default function Testimonials() {
-  const doubled = [...REVIEWS, ...REVIEWS];
+export default function Testimonials({ s }: { s: Data }) {
+  const doubled: Data[] = [...(s.items ?? []), ...(s.items ?? [])];
 
   return (
     <section className="bg-bark py-10 md:py-14 overflow-hidden">
       <div className="container-wide mb-8 flex items-end justify-between">
         <div>
-          <p className="label-text text-sand/50 mb-2">What clients say</p>
+          <p className="label-text text-sand/50 mb-2">{s.eyebrow}</p>
           <h2 className="font-serif text-2xl md:text-3xl text-off-white">
-            Client <em className="text-terracotta">reviews</em>
+            <Heading text={s.heading} />
           </h2>
         </div>
-        <span className="label-text text-stone hidden md:block">Google Reviews</span>
+        <span className="label-text text-stone hidden md:block">{s.source}</span>
       </div>
 
       <div className="relative overflow-hidden">

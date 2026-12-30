@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getProjectBySlug, upsertProject, removeProject } from "@/lib/admin/kv";
+import { requireRole } from "@/lib/admin/auth";
 import { categories } from "@/lib/projects";
 import ImageManager from "@/components/admin/ImageManager";
 import DeleteButton from "@/components/admin/DeleteButton";
@@ -16,6 +17,7 @@ export default async function EditProjectPage({ params }: Props) {
 
   async function save(formData: FormData) {
     "use server";
+    await requireRole("admin");
     const images = formData.getAll("images") as string[];
     await upsertProject({
       slug: project.slug,
@@ -34,6 +36,7 @@ export default async function EditProjectPage({ params }: Props) {
 
   async function handleDelete() {
     "use server";
+    await requireRole("admin");
     await removeProject(project.slug);
     revalidatePath("/admin/projects");
     revalidatePath("/projects");

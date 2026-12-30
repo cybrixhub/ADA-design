@@ -9,6 +9,9 @@ import { ArrowRight, MapPin, Search, X } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { formatAddress } from "@/lib/format-address";
 import Lightbox from "@/components/Lightbox";
+import CmsImage from "@/components/cms/CmsImage";
+import { CmsLink, Heading } from "@/components/cms/markup";
+import type { Data } from "@/lib/cms/types";
 
 const CATEGORY_ORDER = [
   "All",
@@ -22,7 +25,7 @@ const CATEGORY_ORDER = [
   "Industrial / Sheds",
 ];
 
-function ProjectsContent({ projects }: { projects: Project[] }) {
+function ProjectsContent({ s, projects }: { s: Data; projects: Project[] }) {
   const searchParams = useSearchParams();
 
   const displayCategories = useMemo(() => {
@@ -68,20 +71,20 @@ function ProjectsContent({ projects }: { projects: Project[] }) {
         <div className="container-wide">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end">
             <div>
-              <p className="label-text text-stone mb-6">What we build</p>
-              <h1 className="font-serif text-display-lg text-bark">Projects</h1>
+              <p className="label-text text-stone mb-6">{s.eyebrow}</p>
+              <h1 className="font-serif text-display-lg text-bark"><Heading text={s.heading} /></h1>
             </div>
             <div className="flex items-center justify-center md:pb-2">
-              <Image
-                src="/ada-stamp.jpg"
-                alt="NSW Registered Architect · Denis Nobel · Reg. No. 12432"
+              <CmsImage
+                src={s.stamp?.src}
+                alt={s.stamp?.alt}
                 width={140}
                 height={140}
                 className="w-28 h-28 md:w-36 md:h-36 object-contain mix-blend-multiply opacity-75"
               />
             </div>
             <p className="text-stone font-light text-lg max-w-md leading-relaxed pb-2">
-              Across New South Wales — residential dwellings and industrial developments, each designed for its site and use.
+              {s.text}
             </p>
           </div>
         </div>
@@ -156,7 +159,7 @@ function ProjectsContent({ projects }: { projects: Project[] }) {
                   {project.images[0] ? (
                     <Image
                       src={project.images[0]}
-                      alt={project.title}
+                      alt={project.imageAlts?.[project.images[0]] ?? project.title}
                       fill
                       className="object-contain object-center transition-transform duration-700 group-hover:scale-[1.04]"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -202,14 +205,14 @@ function ProjectsContent({ projects }: { projects: Project[] }) {
       <section className="py-12 bg-bark">
         <div className="container-wide flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="label-text text-sand/40 mb-4">Talk to the studio</p>
+            <p className="label-text text-sand/40 mb-4">{s.ctaEyebrow}</p>
             <h2 className="font-serif text-2xl md:text-3xl text-off-white">
-              Have a site in mind?
+              {s.ctaHeading}
             </h2>
           </div>
-          <Link href="/contact" className="btn-primary shrink-0">
-            Start an enquiry <ArrowRight size={14} />
-          </Link>
+          <CmsLink href={s.buttonHref} className="btn-primary shrink-0">
+            {s.buttonLabel} <ArrowRight size={14} />
+          </CmsLink>
         </div>
       </section>
 
@@ -224,10 +227,10 @@ function ProjectsContent({ projects }: { projects: Project[] }) {
   );
 }
 
-export default function ProjectsClient({ projects }: { projects: Project[] }) {
+export default function ProjectsClient({ s, projects }: { s: Data; projects: Project[] }) {
   return (
     <Suspense fallback={null}>
-      <ProjectsContent projects={projects} />
+      <ProjectsContent s={s} projects={projects} />
     </Suspense>
   );
 }

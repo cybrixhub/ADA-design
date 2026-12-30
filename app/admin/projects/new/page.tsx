@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { upsertProject } from "@/lib/admin/kv";
+import { requireRole } from "@/lib/admin/auth";
 import { categories } from "@/lib/projects";
 import ImageManager from "@/components/admin/ImageManager";
 
@@ -18,6 +19,7 @@ function slugify(address: string): string {
 export default function NewProjectPage() {
   async function save(formData: FormData) {
     "use server";
+    await requireRole("admin");
     const address = formData.get("address") as string;
     const images = formData.getAll("images") as string[];
 

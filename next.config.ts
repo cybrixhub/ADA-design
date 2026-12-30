@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
   // Treat every user agent as "HTML limited", so Next.js never streams
   // title/description/canonical/social tags into <body> on dynamic pages.
   htmlLimitedBots: /.*/,
+  // Bundled, its HTTP client (undici) breaks and stored images can't be deleted.
+  serverExternalPackages: ["@vercel/blob"],
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 90, 95],

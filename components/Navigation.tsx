@@ -5,15 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/projects", label: "Projects" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "Studio" },
-  { href: "/about/denis-nobel", label: "About" },
-  { href: "/contact", label: "Enquire" },
-];
+export type NavLink = { href: string; label: string };
 
-export default function Navigation() {
+export default function Navigation({ links }: { links: NavLink[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -52,7 +46,7 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-10">
           {links.map(({ href, label }) => (
             <Link
               key={href}
@@ -86,7 +80,7 @@ export default function Navigation() {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ${
-          menuOpen ? "max-h-96 border-t border-linen" : "max-h-0"
+          menuOpen ? "max-h-[min(28rem,calc(100dvh-5rem))] overflow-y-auto border-t border-linen" : "max-h-0"
         }`}
       >
         <nav className="container-wide py-8 flex flex-col gap-6">

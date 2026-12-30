@@ -1,23 +1,9 @@
-import { getProjects } from "@/lib/admin/kv";
-import ProjectsClient from "./ProjectsClient";
-import { absoluteUrl, pageOpenGraph, pageTwitter } from "@/lib/site";
-
-const title = "Architecture Projects in Sydney & NSW | ADA Design";
-const description =
-  "Browse ADA Design projects across NSW: single and double storey homes, dual occupancies, granny flats, townhouses and industrial sites.";
-
-// Canonical stays /projects even when filtered with ?category=…
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical: absoluteUrl("/projects") },
-  openGraph: pageOpenGraph("/projects", title, description),
-  twitter: pageTwitter(title, description),
-};
+import PageView, { viewMetadata } from "@/components/cms/PageView";
 
 export const dynamic = "force-dynamic";
 
-export default async function ProjectsPage() {
-  const projects = await getProjects();
-  return <ProjectsClient projects={projects} />;
+export const generateMetadata = () => viewMetadata("/projects");
+
+export default function Page() {
+  return <PageView path="/projects" />;
 }

@@ -3,20 +3,16 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import AnimatedFadeIn from "@/components/AnimatedFadeIn";
 import AnimatedHeading from "@/components/AnimatedHeading";
-import { projects } from "@/lib/projects";
+import { Heading } from "@/components/cms/markup";
+import type { Data } from "@/lib/cms/types";
+import type { Project } from "@/lib/projects";
 import { formatAddress } from "@/lib/format-address";
 
-const FEATURED_SLUGS = [
-  "44-kidd-circuit-goulburn-nsw-2580",
-  "12-dexter-road-lochinvar-nsw-2321",
-  "10-mccormack-street-arndell-park-nsw-2148",
-];
+export default function FeaturedProjects({ s, projects }: { s: Data; projects: Project[] }) {
+  const featured = ((s.projects ?? []) as string[])
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p?.images?.length));
 
-const featured = FEATURED_SLUGS.map((slug) => projects.find((p) => p.slug === slug)).filter(
-  (p): p is (typeof projects)[number] => Boolean(p)
-);
-
-export default function FeaturedProjects() {
   if (featured.length === 0) return null;
 
   return (
@@ -25,11 +21,10 @@ export default function FeaturedProjects() {
         <div className="flex items-end justify-between mb-10">
           <div>
             <AnimatedFadeIn>
-              <p className="label-text text-stone mb-4">Selected work</p>
+              <p className="label-text text-stone mb-4">{s.eyebrow}</p>
             </AnimatedFadeIn>
             <AnimatedHeading className="font-serif text-display-md text-bark">
-              Recent<br />
-              <em className="text-stone">projects</em>
+              <Heading text={s.heading} em="text-stone" />
             </AnimatedHeading>
           </div>
           <AnimatedFadeIn>
@@ -37,7 +32,7 @@ export default function FeaturedProjects() {
               href="/projects"
               className="hidden md:flex items-center gap-2 label-text text-terracotta hover:gap-4 transition-all"
             >
-              All projects <ArrowRight size={12} />
+              {s.linkLabel} <ArrowRight size={12} />
             </Link>
           </AnimatedFadeIn>
         </div>
@@ -85,7 +80,7 @@ export default function FeaturedProjects() {
 
         <div className="mt-10 md:hidden">
           <Link href="/projects" className="btn-outline w-full justify-center">
-            All projects <ArrowRight size={14} />
+            {s.linkLabel} <ArrowRight size={14} />
           </Link>
         </div>
       </div>

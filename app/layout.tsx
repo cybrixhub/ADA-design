@@ -3,6 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import PageLoader from "@/components/PageLoader";
 import AppShell from "@/components/AppShell";
+import Footer from "@/components/Footer";
+import PreviewBar from "@/components/cms/PreviewBar";
+import type { NavLink } from "@/components/Navigation";
+import { getServiceLinks, getSet, isPreview } from "@/lib/cms/content";
 import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, OG_SITE } from "@/lib/site";
 
 // Self-hosted copies of the Google Fonts files (latin subset), so the build
@@ -52,22 +56,31 @@ export const metadata: Metadata = {
   },
 };
 
-// The approved ProfessionalService + WebSite schema is rendered on the
-// homepage only (app/page.tsx).
+// Structured data is rendered by each page (components/cms/JsonLd.tsx).
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [navigation, footer, services, preview] = await Promise.all([
+    getSet("navigation"), getSet("footer"), getServiceLinks(), isPreview(),
+  ]);
+  const links = (navigation.sections?.[0]?.items ?? []) as NavLink[];
+
   return (
     <html lang="en">
       <body
         className={`${poppins.variable} ${montserrat.variable} bg-off-white text-bark antialiased`}
       >
-        <AppShell pageLoader={<PageLoader />}>
+        <AppShell
+          pageLoader={<PageLoader />}
+          links={links}
+          footer={<Footer s={footer.sections?.[0] ?? {}} services={services} />}
+        >
           {children}
         </AppShell>
+        {preview && <PreviewBar />}
       </body>
     </html>
   );

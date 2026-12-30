@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache";
-import { getSession } from "@/lib/admin/auth";
+import { getSession, requireRole } from "@/lib/admin/auth";
 import { getUsers, createUser, deleteUser } from "@/lib/admin/kv";
 import DeleteButton from "@/components/admin/DeleteButton";
 
@@ -8,6 +8,7 @@ export default async function UsersPage() {
 
   async function handleCreate(formData: FormData) {
     "use server";
+    await requireRole("super");
     const username = (formData.get("username") as string).trim();
     const password = formData.get("password") as string;
     if (!username || !password) return;
@@ -17,6 +18,7 @@ export default async function UsersPage() {
 
   async function handleDelete(username: string) {
     "use server";
+    await requireRole("super");
     await deleteUser(username);
     revalidatePath("/admin/users");
   }

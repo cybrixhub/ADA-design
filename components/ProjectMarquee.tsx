@@ -2,43 +2,37 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/lib/projects";
+import { Heading } from "@/components/cms/markup";
+import type { Data } from "@/lib/cms/types";
+import type { Project } from "@/lib/projects";
 
-const SLUGS = [
-  "44-kidd-circuit-goulburn-nsw-2580",
-  "12-dexter-road-lochinvar-nsw-2321",
-  "6-brumby-sreet-seven-hills",
-  "10-mccormack-street-arndell-park-nsw-2148",
-];
+export default function ProjectMarquee({ s, projects }: { s: Data; projects: Project[] }) {
+  const slugs: string[] = s.projects ?? [];
+  const picked = slugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p?.images?.length));
+  const rest = projects
+    .filter((p) => !slugs.includes(p.slug) && p.images?.length)
+    .slice(0, Math.max(0, 6 - picked.length));
+  const items = [...picked, ...rest];
+  const loop = [...items, ...items];
+  if (items.length === 0) return null;
 
-const picked = SLUGS.map((slug) => projects.find((p) => p.slug === slug)).filter(
-  (p): p is (typeof projects)[number] => Boolean(p)
-);
-
-const rest = projects
-  .filter((p) => !SLUGS.includes(p.slug) && p.images?.length)
-  .slice(0, Math.max(0, 6 - picked.length));
-
-const items = [...picked, ...rest];
-const loop = [...items, ...items];
-
-export default function ProjectMarquee() {
   return (
     <section className="bg-off-white pt-16 md:pt-24 pb-4 overflow-hidden">
       <div className="container-wide mb-10 md:mb-14">
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="label-text text-stone mb-4">In rotation</p>
+            <p className="label-text text-stone mb-4">{s.eyebrow}</p>
             <h2 className="font-serif text-display-md text-bark [text-wrap:balance]">
-              A slice of<br />
-              <em className="text-terracotta">recent work.</em>
+              <Heading text={s.heading} />
             </h2>
           </div>
           <Link
             href="/projects"
             className="hidden md:inline-flex items-center gap-2 label-text text-terracotta hover:gap-4 transition-all"
           >
-            All projects →
+            {s.linkLabel} →
           </Link>
         </div>
       </div>

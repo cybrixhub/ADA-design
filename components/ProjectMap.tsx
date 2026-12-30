@@ -26,7 +26,7 @@ interface Props {
 
 export default function ProjectMap({ projects }: Props) {
   const markers = projects.flatMap((p) => {
-    const coords = projectCoords[p.slug];
+    const coords: [number, number] | undefined = p.coords ? [p.coords.lat, p.coords.lng] : projectCoords[p.slug];
     return coords ? [{ ...p, coords }] : [];
   });
 

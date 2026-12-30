@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getProjects, getProjectBySlug } from "@/lib/admin/kv";
+import JsonLd from "@/components/cms/JsonLd";
+import { getProjectList, redirectOrNotFound } from "@/lib/cms/content";
+import { withSeo } from "@/lib/cms/metadata";
 import { formatAddress } from "@/lib/format-address";
 import ProjectLightbox from "@/components/ProjectLightbox";
 import { absoluteUrl, pageTwitter, OG_SITE } from "@/lib/site";
@@ -34,12 +35,12 @@ function projectMetaDescription(text: string): string | undefined {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
-  // Missing projects: the page calls notFound(); see not-found.tsx for the title.
+  const project = (await getProjectList(slug)).find((p) => p.slug === slug);
+  // Missing projects: the page returns a 404; see not-found.tsx for the title.
   if (!project) return {};
-  const title = `${project.title} — ADA Design`;
-  const description = projectMetaDescription(project.description);
-  return {
+  const title = project.seo?.title ?? `${project.title} — ADA Design`;
+  const description = project.seo?.description ?? projectMetaDescription(project.description);
+  return withSeo({
     title,
     description,
     alternates: { canonical: absoluteUrl(`/projects/${project.slug}`) },
@@ -54,13 +55,13 @@ export async function generateMetadata({ params }: PageProps) {
       }),
     },
     twitter: pageTwitter(title, description),
-  };
+  }, project.seo);
 }
 
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
-  const [project, projects] = await Promise.all([getProjectBySlug(slug), getProjects()]);
-  if (!project) notFound();
+  const projects = await getProjectList(slug);
+  const project = projects.find((p) => p.slug === slug) ?? (await redirectOrNotFound(`/projects/${slug}`));
 
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const prev = projects[(idx - 1 + projects.length) % projects.length];
@@ -74,6 +75,8 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd path={`/projects/${slug}`} schemas={project.schemas} />
+
       {/* ── HEADLINE ── */}
       <section className="pt-20 md:pt-24 pb-6 md:pb-8 bg-linen">
         <div className="container-wide">
@@ -98,7 +101,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <div className="relative w-full bg-cream cursor-pointer" style={{ aspectRatio: "16/9", maxHeight: "72vh" }}>
             <Image
               src={mainImage}
-              alt={project.title}
+              alt={project.imageAlts?.[mainImage] ?? project.title}
               fill
               priority
               className="object-contain hover:scale-[1.01] transition-transform duration-700"
@@ -154,7 +157,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   >
                     <Image
                       src={src}
-                      alt={`${project.title} — view ${i + 2}`}
+                      alt={project.imageAlts?.[src] ?? `${project.title} — view ${i + 2}`}
                       fill
                       className="object-contain hover:scale-[1.02] transition-transform duration-500"
                       sizes={i === 0 && moreImages.length > 2 ? "100vw" : "(max-width: 768px) 100vw, 50vw"}

@@ -2,7 +2,7 @@ import { Redis } from "@upstash/redis";
 import { projects as staticProjects } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 
-function redis(): Redis | null {
+export function redis(): Redis | null {
   if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return null;
   return new Redis({
     url: process.env.UPSTASH_REDIS_REST_URL,
@@ -23,6 +23,17 @@ export async function getProjects(): Promise<Project[]> {
   return staticProjects;
 }
 
+/**
+ * Live list for read-modify-write. Unlike getProjects() it throws when Redis
+ * fails, so a failed read can never overwrite live projects with static data.
+ */
+export async function getProjectsForWrite(): Promise<Project[]> {
+  const r = redis();
+  if (!r) throw new Error("Redis not configured. Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.");
+  const data = await r.get<Project[]>(KEY);
+  return Array.isArray(data) && data.length > 0 ? data : [...staticProjects];
+}
+
 export async function saveProjects(list: Project[]) {
   const r = redis();
   if (!r) throw new Error("Redis not configured. Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.");
@@ -34,20 +45,21 @@ export async function getProjectBySlug(slug: string) {
 }
 
 export async function upsertProject(project: Project) {
-  const all = await getProjects();
+  const all = await getProjectsForWrite();
   const idx = all.findIndex((p) => p.slug === project.slug);
-  if (idx >= 0) all[idx] = project;
+  // Keep fields this caller does not know about (SEO, coordinates, image alt text).
+  if (idx >= 0) all[idx] = { ...all[idx], ...project };
   else all.push(project);
   await saveProjects(all);
 }
 
 export async function removeProject(slug: string) {
-  const all = await getProjects();
+  const all = await getProjectsForWrite();
   await saveProjects(all.filter((p) => p.slug !== slug));
 }
 
 export async function swapProjects(slug: string, direction: "up" | "down") {
-  const all = await getProjects();
+  const all = await getProjectsForWrite();
   const idx = all.findIndex((p) => p.slug === slug);
   const target = direction === "up" ? idx - 1 : idx + 1;
   if (idx < 0 || target < 0 || target >= all.length) return;
@@ -62,20 +74,6 @@ export async function seedFromStatic() {
 
 // ── Users ─────────────────────────────────────────────────────────────────────
 
-export async function validateCredentials(username: string, password: string): Promise<boolean> {
-  if (
-    process.env.ADMIN_DEFAULT_USER &&
-    process.env.ADMIN_DEFAULT_PASSWORD &&
-    username === process.env.ADMIN_DEFAULT_USER &&
-    password === process.env.ADMIN_DEFAULT_PASSWORD
-  ) return true;
-
-  const hash = await getUserHash(username);
-  if (!hash) return false;
-  const { default: bcrypt } = await import("bcryptjs");
-  return bcrypt.compare(password, hash);
-}
-
 export async function getUsers(): Promise<string[]> {
   const r = redis();
   if (!r) return [];
@@ -85,12 +83,6 @@ export async function getUsers(): Promise<string[]> {
   } catch {
     return [];
   }
-}
-
-async function getUserHash(username: string): Promise<string | null> {
-  const r = redis();
-  if (!r) return null;
-  return r.hget<string>(USERS_KEY, username);
 }
 
 export async function createUser(username: string, password: string) {

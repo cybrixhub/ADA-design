@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSettings, saveSettings, getProjects } from "@/lib/admin/kv";
+import { requireRole } from "@/lib/admin/auth";
 
 export default async function SettingsPage() {
   const [settings, projects] = await Promise.all([getSettings(), getProjects()]);
@@ -9,6 +10,7 @@ export default async function SettingsPage() {
 
   async function save(formData: FormData) {
     "use server";
+    await requireRole("admin");
     const heroRaw = formData.get("heroSlugs") as string;
     const heroSlugs = heroRaw
       .split("\n")

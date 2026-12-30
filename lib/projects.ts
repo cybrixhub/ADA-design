@@ -5,6 +5,11 @@
   category: string;
   description: string;
   images: string[];
+  /** Optional fields managed in the dashboard */
+  imageAlts?: Record<string, string>;
+  coords?: { lat: number; lng: number };
+  seo?: import("@/lib/cms/types").Seo;
+  schemas?: import("@/lib/cms/types").SchemaEntry[];
 };
 
 export const projects: Project[] = [

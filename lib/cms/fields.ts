@@ -40,6 +40,8 @@ const button = [f("buttonLabel", "Button text"), f("buttonHref", "Button link", 
 const cards = (extra: Field[] = []) =>
   f("items", "Cards", "items", { fields: [...extra, f("title", "Title", "text", need), f("text", "Text", "area")] });
 
+const POST_HINT = "For a link, write [link text](/contact). For bold, write **text**.";
+
 export const SECTIONS: Record<string, SectionDef> = {
   // Home
   "home-hero": {
@@ -180,17 +182,24 @@ export const SECTIONS: Record<string, SectionDef> = {
   },
 
   // Article content
-  "post-paragraph": { label: "Paragraph", fields: [f("text", "Text", "rich", need)] },
+  "post-paragraph": { label: "Paragraph", fields: [f("text", "Text", "rich", { ...need, hint: POST_HINT })] },
   "post-heading": { label: "Heading", fields: [f("text", "Heading", "text", need)] },
   "post-subheading": { label: "Smaller heading", fields: [f("text", "Heading", "text", need)] },
-  "post-list": { label: "Bullet list", fields: [f("items", "Points", "paragraphs", need)] },
-  "post-numbers": { label: "Numbered list", fields: [f("items", "Points", "paragraphs", need)] },
+  "post-list": { label: "Bullet list", fields: [f("items", "Points", "paragraphs", { ...need, hint: POST_HINT })] },
+  "post-numbers": { label: "Numbered list", fields: [f("items", "Points", "paragraphs", { ...need, hint: POST_HINT })] },
+  "post-table": {
+    label: "Table",
+    fields: [
+      f("columns", "Columns", "strings", need),
+      f("rows", "Rows", "items", { required: true, fields: [f("cells", "Cells", "strings", { ...need, hint: "One for each column, in the same order." })] }),
+    ],
+  },
   "post-quote": { label: "Quote", fields: [f("text", "Quote", "area", need), f("cite", "Said by")] },
   "post-image": { label: "Image", fields: [f("image", "Image", "image", need), f("caption", "Caption")] },
 };
 
 export const PAGE_BLOCKS = Object.keys(SECTIONS).filter((k) => SECTIONS[k].add);
-export const POST_BLOCKS = Object.keys(SECTIONS).filter((k) => k.startsWith("post-"));
+export const POST_BLOCKS = [...Object.keys(SECTIONS).filter((k) => k.startsWith("post-")), "faqs"];
 
 /** Sections shown once per page that must stay on their page */
 export const REQUIRED_SECTIONS: Record<string, string[]> = {

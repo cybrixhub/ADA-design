@@ -27,6 +27,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The dev server has its own folder. Sharing .next meant that a build run
+  // while it was open deleted its CSS and JavaScript.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   // Treat every user agent as "HTML limited", so Next.js never streams
   // title/description/canonical/social tags into <body> on dynamic pages.
   htmlLimitedBots: /.*/,

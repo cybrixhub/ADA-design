@@ -9,6 +9,8 @@ import { when } from "@/lib/cms/when";
 
 export default async function OverviewPage({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const user = await requirePage();
+  // The setup login has no name of its own, only the email from the hosting settings
+  const firstName = user.id.startsWith("env:") ? "Denis" : user.name.split(" ")[0];
   const [audit, activity, { denied }] = await Promise.all([auditSite(), readActivity(8), searchParams]);
   const docs = audit.map((r) => r.doc);
   const live = (c: string) => docs.filter((d) => d.collection === c && d.live).length;
@@ -24,12 +26,11 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="max-w-6xl">
-      <PageTitle title={`Welcome, ${user.name}`} />
+      <PageTitle title={`Welcome, ${firstName}`} />
       <div className="space-y-3 mb-6 empty:hidden">
         {denied && <Notice kind="error">You don&apos;t have permission to open that page.</Notice>}
         {!databaseReady() && <Notice kind="warning">The database is not configured, so nothing can be saved. Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.</Notice>}
         {!storageReady() && <Notice kind="warning">Image uploads are off. Set BLOB_READ_WRITE_TOKEN.</Notice>}
-        {user.id.startsWith("env:") && databaseReady() && <Notice kind="warning">You are using the setup login. <Link href="/dashboard/users" className="underline underline-offset-4">Invite your own email as Super Admin</Link>, then remove ADMIN_DEFAULT_USER and ADMIN_DEFAULT_PASSWORD from the hosting settings.</Notice>}
       </div>
 
       <div className="flex flex-wrap gap-3 mb-8">

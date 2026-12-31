@@ -1,15 +1,18 @@
 import type { SchemaEntry, Seo } from "@/lib/cms/types";
-import type { RichText } from "@/lib/service-content";
 
 // Article types and helpers. Articles are written in the dashboard and read
 // through lib/cms/content.ts.
 
+export type BlogText = (string | { text: string; href: string } | { text: string; bold: true })[];
+
 export type BlogBlock =
-  | { type: "paragraph"; text: RichText }
+  | { type: "paragraph"; text: BlogText }
   | { type: "heading"; text: string }
   | { type: "subheading"; text: string }
-  | { type: "list"; items: RichText[]; ordered?: boolean }
+  | { type: "list"; items: BlogText[]; ordered?: boolean }
   | { type: "quote"; text: string; cite?: string }
+  | { type: "table"; columns: string[]; rows: string[][] }
+  | { type: "faqs"; heading: string; items: { question: string; answer: string }[] }
   | { type: "image"; src: string; alt: string; width: number; height: number; caption?: string };
 
 export type BlogPost = {

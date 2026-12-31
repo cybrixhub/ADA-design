@@ -5,6 +5,7 @@ import { UserError } from "@/lib/admin/accounts";
 import { hasRole } from "@/lib/admin/auth";
 import { getProjects, getProjectsForWrite, redis, saveProjects } from "@/lib/admin/kv";
 import { CMS_TAG, liveData, toPost } from "@/lib/cms/content";
+import { defaultPosts } from "@/lib/cms/default-posts";
 import { defaultPages, defaultSets } from "@/lib/cms/defaults";
 import { checkDoc, cleanDoc, docToProject, pathOf, projectToDoc, protectedChanges, slugify } from "@/lib/cms/docs";
 import { blogPostingSchema } from "@/lib/cms/post-schema";
@@ -40,6 +41,7 @@ function refreshSite() {
   revalidatePath("/", "layout");
 }
 
+const DEFAULTS: Partial<Record<Collection, Record<string, DocData>>> = { page: defaultPages, post: defaultPosts, set: defaultSets };
 const FIXED_SETS = ["navigation", "footer", "testimonials", "schemas"];
 
 function describe(c: Collection, id: string, r: DocRecord | null, fallback: DocData | null): AdminDoc | null {
@@ -54,7 +56,7 @@ function describe(c: Collection, id: string, r: DocRecord | null, fallback: DocD
     collection: c, id, path: pathOf(c, id), data, live,
     status: pending ? "scheduled" : live ? "published" : r?.unpublished ? "unpublished" : "draft",
     hasDraft: !!r?.draft,
-    builtIn: c === "set" || (c === "page" && !!defaultPages[id]),
+    builtIn: c === "set" || !!DEFAULTS[c]?.[id],
     rev: r?.rev ?? 0,
     scheduledAt: pending?.at ?? null,
     updatedAt: r?.updatedAt ?? null,
@@ -70,7 +72,7 @@ export async function getDoc(c: Collection, id: string): Promise<AdminDoc | null
     return describe(c, id, r, p ? projectToDoc(p) : null);
   }
   if (c === "set" && !FIXED_SETS.includes(id)) return null;
-  return describe(c, id, r, (c === "page" ? defaultPages[id] : c === "set" ? defaultSets[id] : null) ?? null);
+  return describe(c, id, r, DEFAULTS[c]?.[id] ?? null);
 }
 
 export async function listDocs(c: Collection): Promise<AdminDoc[]> {
@@ -85,7 +87,7 @@ export async function listDocs(c: Collection): Promise<AdminDoc[]> {
     list.forEach((p) => add(p.slug, projectToDoc(p)));
     Object.keys(all).filter((id) => !list.some((p) => p.slug === id)).forEach((id) => add(id, null));
   } else {
-    const defaults = c === "page" ? defaultPages : c === "set" ? defaultSets : {};
+    const defaults = DEFAULTS[c] ?? {};
     const ids = c === "set" ? FIXED_SETS : [...new Set([...Object.keys(defaults), ...Object.keys(all)])];
     ids.forEach((id) => add(id, defaults[id] ?? null));
     if (c === "post") out.sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
@@ -293,7 +295,7 @@ export async function removeDoc(user: SessionUser, c: Collection, id: string) {
   assertCanPublish(user, c, id);
   const before = await getDoc(c, id);
   if (!before) throw new UserError("This no longer exists.");
-  if (before.builtIn) throw new UserError("Original website pages can't be deleted. Unpublish this instead.");
+  if (before.builtIn) throw new UserError("Original website content can't be deleted. Unpublish this instead.");
   if (before.live) throw new UserError("Unpublish this before deleting it.");
   await store.deleteRecord(c, id);
   await store.db().del(`ada:cms:history:${c}:${id}`);

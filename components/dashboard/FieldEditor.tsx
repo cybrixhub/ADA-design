@@ -19,7 +19,7 @@ const HINTS: Partial<Record<Field["kind"], string>> = {
 };
 const SINGULAR: Record<string, string> = {
   Cards: "card", Slides: "slide", Questions: "question", Paragraphs: "paragraph", Links: "link", Tiles: "tile", Reviews: "review",
-  Points: "point", Notes: "note", "Menu links": "link", Tags: "tag",
+  Points: "point", Notes: "note", "Menu links": "link", Tags: "tag", Columns: "column", Rows: "row", Cells: "cell",
 };
 
 export function move<T>(list: T[], from: number, to: number): T[] {

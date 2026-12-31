@@ -4,13 +4,13 @@ import { draftMode } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getSession } from "@/lib/admin/auth";
 import { getProjects, redis } from "@/lib/admin/kv";
-import type { BlogBlock, BlogPost } from "@/lib/blog";
+import type { BlogBlock, BlogPost, BlogText } from "@/lib/blog";
+import { defaultPosts } from "@/lib/cms/default-posts";
 import { defaultPages, defaultSets, SERVICE_PATHS } from "@/lib/cms/defaults";
 import { docToProject } from "@/lib/cms/docs";
 import { readAll, readRecord } from "@/lib/cms/store";
 import type { Collection, DocData, DocRecord, SchemaEntry } from "@/lib/cms/types";
 import { projects as staticProjects, type Project } from "@/lib/projects";
-import type { RichText } from "@/lib/service-content";
 
 // Reads for the public website. Published records come from Redis through the
 // Next.js data cache, which publishing clears; anything never published from
@@ -128,8 +128,9 @@ export async function getGlobalSchemas(path: string): Promise<SchemaEntry[]> {
 
 // ── Blog ──────────────────────────────────────────────────────────────────────
 
-const fromMarkup = (text: string): RichText =>
-  text.split(/(\[[^\]]+\]\([^)\s]+\))/).filter(Boolean).map((part) => {
+const fromMarkup = (text: string): BlogText =>
+  text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/).filter(Boolean).map((part) => {
+    if (/^\*\*[^*]+\*\*$/.test(part)) return { text: part.slice(2, -2), bold: true };
     const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
     return m ? { text: m[1], href: m[2] } : part;
   });
@@ -144,6 +145,8 @@ export function toPost(slug: string, d: DocData): BlogPost {
       case "post-list": return [{ type: "list", items: s.items.map(fromMarkup) }];
       case "post-numbers": return [{ type: "list", items: s.items.map(fromMarkup), ordered: true }];
       case "post-quote": return [{ type: "quote", text: s.text, cite: s.cite || undefined }];
+      case "post-table": return [{ type: "table", columns: s.columns, rows: s.rows.map((r: { cells: string[] }) => r.cells) }];
+      case "faqs": return [{ type: "faqs", heading: s.heading, items: s.items }];
       case "post-image":
         return s.image?.src
           ? [{ type: "image", src: s.image.src, alt: s.image.alt, width: s.image.width ?? 1600, height: s.image.height ?? 1067, caption: s.caption || undefined }]
@@ -170,11 +173,17 @@ export function toPost(slug: string, d: DocData): BlogPost {
   };
 }
 
+function livePost(slug: string, all: Record<string, PublicRecord>): DocData | null {
+  const d = liveData(all[slug]);
+  return d === undefined ? defaultPosts[slug] ?? null : d;
+}
+
 /** Published articles, newest first */
 export async function getPosts(): Promise<BlogPost[]> {
-  return Object.entries(await records("post"))
-    .flatMap(([slug, r]) => {
-      const d = liveData(r);
+  const all = await records("post");
+  return [...new Set([...Object.keys(defaultPosts), ...Object.keys(all)])]
+    .flatMap((slug) => {
+      const d = livePost(slug, all);
       return d ? [toPost(slug, d)] : [];
     })
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title));
@@ -185,7 +194,7 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
     const r = await readRecord("post", slug);
     if (r?.draft) return toPost(slug, r.draft);
   }
-  const d = liveData((await records("post"))[slug]);
+  const d = livePost(slug, await records("post"));
   return d ? toPost(slug, d) : null;
 }
 

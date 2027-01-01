@@ -224,10 +224,10 @@ export const defaultPages: Record<string, DocData> = {
     },
     sections: [
       sec("profile-hero", {
-        eyebrow: "ADA Design", heading: "About \n*Denis Nobel*",
+        eyebrow: "ADA Design", heading: "*Denis Nobel*",
         image: img("/team/denis-nobel-portrait-enhanced.jpg", "Portrait of Denis Nobel, Principal Architect at ADA Design"),
         role: "Principal Architect", qualifications: "B.Arch, LEED AP BD+C, CDT", registration: "NSW Registered Architect No. 12432",
-        text: "Denis Nobel leads ADA Design in Sydney. He brings over 13 years of experience working with architectural practices in Australia and overseas to his work with homeowners, developers and builders across NSW.",
+        text: "Denis Nobel is a Sydney-based Registered Architect and Principal Architect of ADA Design, with over 13 years of professional experience across Australia and overseas. He specialises in residential, commercial and industrial architecture, bringing together thoughtful design, technical expertise and an in-depth understanding of the NSW planning and approval framework.",
         buttonLabel: "Discuss your project", buttonHref: "/contact", linkLabel: "Connect on LinkedIn", linkHref: LINKEDIN,
       }),
       sec("split-text", {
@@ -245,7 +245,7 @@ export const defaultPages: Record<string, DocData> = {
       sec("text-image", {
         heading: "A personal \n*commitment*",
         text: "Clients work directly with Denis as their registered architect, from the first site assessment through design, documentation and the approvals process. He explains how each option affects the budget, the use of space and the way the building will be constructed.",
-        image: img("/team/denis-nobel-outdoors-enhanced.jpg", "Denis Nobel outdoors in a dark suit jacket and white shirt"),
+        image: img("/team/denis-nobel-garden.jpg", "Denis Nobel outdoors in a white striped shirt and sunglasses"),
       }),
       sec("quote", {
         quote: "“I believe good architecture should make everyday life better. It should respond to its surroundings, reflect the people who use it and remain relevant for years to come.”",
